@@ -27,4 +27,10 @@ const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const JOKE =
   "My performance review says I 'demonstrate initiative', which is HR for doing everyone else's job and then complaining about it in the group chat.";
 
+// Fail loudly rather than hand the gate an invalid entry: the sealed
+// scorer only accepts 1 to 200 characters of non-whitespace text.
+if (JOKE.trim().length === 0 || [...JOKE].length > 200 || JOKE.includes('\n')) {
+  throw new Error(`joke fails the 1-200 character one-line gate (${[...JOKE].length} chars)`);
+}
+
 writeFileSync(join(OUTPUT_DIR, 'entry.txt'), JOKE);
